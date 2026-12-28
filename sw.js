@@ -1,4 +1,4 @@
-const CACHE='titip-kulo-v1-5-2';
+const CACHE='titip-kulo-v1-5-3';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./maskot-header.webp','./titip-kulo-watermark.png'];
 self.addEventListener('install',event=>{self.skipWaiting();event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)))});
 self.addEventListener('activate',event=>event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(key=>key.startsWith('titip-kulo-')&&key!==CACHE).map(key=>caches.delete(key)));await self.clients.claim()})()));
